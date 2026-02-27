@@ -1,417 +1,249 @@
 <!doctype html>
 <html lang="pt-br">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Ronaldo XP x64</title>
-  <style>
-    :root{
-      --xp-blue1:#3a6ea5;
-      --xp-blue2:#245edb;
-      --xp-blue3:#1e4db7;
-      --xp-beige:#ece9d8;
-      --xp-border:#245edb;
-      --shadow: 0 16px 40px rgba(0,0,0,.35);
-    }
-    *{box-sizing:border-box}
-    body{
-      margin:0;
-      font-family:Tahoma, Arial, sans-serif;
-      height:100vh;
-      overflow:hidden;
-      /* Wallpaper: depois você troca por uma imagem sua no /assets/wallpaper */
-      background:
-        radial-gradient(circle at 20% 20%, rgba(255,255,255,.35), transparent 35%),
-        linear-gradient(#3aa0ff, #1b66c9 45%, #0c4aa7);
-    }
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Ronaldo XP x64</title>
 
-    /* Desktop */
-    .desktop{
-      position:relative;
-      width:100%;
-      height:100%;
-      padding:18px 18px 58px;
-    }
+<style>
+:root{
+  --xp1:#3a6ea5;
+  --xp2:#245edb;
+  --xp3:#1e4db7;
+  --beige:#ece9d8;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Tahoma, Arial, sans-serif;
+  height:100vh;
+  overflow:hidden;
+  background: linear-gradient(#5fa8ff,#1b66c9 55%,#0c4aa7);
+}
 
-    .icons{
-      display:flex;
-      flex-direction:column;
-      gap:14px;
-      width:120px;
-    }
+/* Desktop */
+.desktop{
+  position:relative;
+  width:100%;
+  height:100%;
+  padding:20px;
+  padding-bottom:60px;
+}
 
-    .icon{
-      width:110px;
-      color:#fff;
-      text-shadow: 0 1px 2px rgba(0,0,0,.6);
-      text-align:center;
-      cursor:pointer;
-      user-select:none;
-      padding:8px 6px;
-      border-radius:6px;
-    }
-    .icon:hover{ background: rgba(255,255,255,.12); }
-    .icon:active{ background: rgba(0,0,0,.18); }
+.icons{
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+  width:120px;
+}
 
-    .icon .img{
-      width:64px;height:64px;
-      margin:0 auto 6px;
-      display:block;
-      image-rendering: pixelated; /* deixa pixel/retro se o ícone for pixel */
-    }
-    .label{
-      font-size:13px;
-      line-height:1.1;
-      word-break:break-word;
-    }
+.icon{
+  width:110px;
+  color:white;
+  text-align:center;
+  cursor:pointer;
+  user-select:none;
+  padding:6px;
+  border-radius:6px;
+}
+.icon:hover{background:rgba(255,255,255,.15)}
+.icon img{
+  width:64px;
+  height:64px;
+  display:block;
+  margin:0 auto 6px;
+}
+.label{font-size:13px}
 
-    /* Taskbar */
-    .taskbar{
-      position:fixed;
-      left:0; right:0; bottom:0;
-      height:40px;
-      background: linear-gradient(var(--xp-blue2), var(--xp-blue3));
-      display:flex;
-      align-items:center;
-      justify-content:space-between;
-      padding:0 10px;
-      border-top:1px solid rgba(255,255,255,.35);
-    }
-    .start{
-      display:flex;
-      align-items:center;
-      gap:8px;
-      padding:6px 14px;
-      border-radius:8px;
-      color:#fff;
-      font-weight:700;
-      cursor:pointer;
-      background: linear-gradient(#3aaa35, #2f8f2b);
-      box-shadow: inset 0 1px 0 rgba(255,255,255,.35);
-    }
-    .tray{
-      color:#fff;
-      font-size:13px;
-      padding:6px 10px;
-      border-radius:8px;
-      background: rgba(255,255,255,.12);
-      border:1px solid rgba(255,255,255,.18);
-      min-width:78px;
-      text-align:center;
-    }
+/* Lixeira fixa */
+.recycle{
+  position:fixed;
+  right:18px;
+  bottom:58px;
+}
 
-    /* Windows */
-    .window{
-      position:absolute;
-      top:80px;
-      left:170px;
-      width:min(560px, calc(100vw - 40px));
-      background: var(--xp-beige);
-      border:2px solid var(--xp-border);
-      box-shadow: var(--shadow);
-      display:none;
-    }
-    .titlebar{
-      background: linear-gradient(var(--xp-blue1), var(--xp-blue2));
-      color:#fff;
-      padding:6px 8px;
-      display:flex;
-      align-items:center;
-      justify-content:space-between;
-      cursor:move;
-      user-select:none;
-    }
-    .title-left{
-      display:flex;
-      align-items:center;
-      gap:8px;
-      font-weight:700;
-      font-size:14px;
-    }
-    .title-left .mini{
-      width:16px;height:16px;
-      image-rendering: pixelated;
-    }
-    .win-controls{
-      display:flex; gap:6px;
-    }
-    .btn{
-      width:20px;height:18px;
-      border:1px solid rgba(0,0,0,.25);
-      background: rgba(255,255,255,.22);
-      cursor:pointer;
-    }
-    .btn:hover{ background: rgba(255,255,255,.35); }
-    .content{
-      padding:12px 14px 16px;
-      color:#111;
-      font-size:14px;
-      line-height:1.45;
-    }
-    .content h2{
-      margin:0 0 8px;
-      font-size:18px;
-    }
-    .pill{
-      display:inline-block;
-      padding:2px 8px;
-      border-radius:999px;
-      background:#fff;
-      border:1px solid rgba(0,0,0,.12);
-      font-size:12px;
-      margin-left:6px;
-    }
+/* Taskbar */
+.taskbar{
+  position:fixed;
+  bottom:0;
+  left:0;
+  right:0;
+  height:40px;
+  background:linear-gradient(var(--xp2),var(--xp3));
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:0 10px;
+}
+.start{
+  background:linear-gradient(#3aaa35,#2f8f2b);
+  padding:6px 14px;
+  border-radius:8px;
+  color:white;
+  font-weight:bold;
+}
+.clock{
+  color:white;
+  background:rgba(255,255,255,.15);
+  padding:6px 12px;
+  border-radius:8px;
+}
 
-    /* Bring-to-front feel */
-    .window.active{ outline: 2px solid rgba(255,255,255,.35); }
-  </style>
+/* Window */
+.window{
+  position:absolute;
+  width:520px;
+  background:var(--beige);
+  border:2px solid var(--xp2);
+  box-shadow:0 20px 40px rgba(0,0,0,.4);
+  display:none;
+}
+.titlebar{
+  background:linear-gradient(var(--xp1),var(--xp2));
+  color:white;
+  padding:6px 8px;
+  display:flex;
+  justify-content:space-between;
+  cursor:move;
+}
+.controls div{
+  width:18px;
+  height:16px;
+  background:rgba(255,255,255,.3);
+  margin-left:5px;
+  cursor:pointer;
+}
+.content{
+  padding:14px;
+  font-size:14px;
+}
+a{color:#1a0dab}
+</style>
 </head>
+
 <body>
-  <div class="desktop">
-    <div class="icons">
-      <div class="icon" onclick="openWin('about')">
-        <img class="img" alt="" src="https://em-content.zobj.net/source/microsoft/379/bust-in-silhouette_1f464.png">
-        <div class="label">About me</div>
-      </div>
 
-      <div class="icon" onclick="openWin('exp')">
-        <img class="img" alt="" src="https://em-content.zobj.net/source/microsoft/379/briefcase_1f4bc.png">
-        <div class="label">Experiences</div>
-      </div>
+<div class="desktop">
+  <div class="icons">
 
-      <div class="icon" onclick="openWin('talks')">
-        <img class="img" alt="" src="https://em-content.zobj.net/source/microsoft/379/microphone_1f3a4.png">
-        <div class="label">Talks</div>
-      </div>
-
-      <div class="icon" onclick="openWin('links')">
-        <img class="img" alt="" src="https://em-content.zobj.net/source/microsoft/379/link_1f517.png">
-        <div class="label">Links</div>
-      </div>
-
-      <div class="icon" onclick="openWin('reading')">
-        <img class="img" alt="" src="https://em-content.zobj.net/source/microsoft/379/open-book_1f4d6.png">
-        <div class="label">Reading list</div>
-      </div>
-
-      <div class="icon" onclick="openWin('articles')">
-        <img class="img" alt="" src="https://em-content.zobj.net/source/microsoft/379/memo_1f4dd.png">
-        <div class="label">My articles</div>
-      </div>
-
-      <!-- BITCOIN 64-bit (pixel) -->
-      <div class="icon" onclick="openWin('btc')">
-        <img class="img" alt="Bitcoin" src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/46/Bitcoin.svg/64px-Bitcoin.svg.png">
-        <div class="label">Bitcoin</div>
-      </div>
-
-      <div class="icon" onclick="openWin('bin')">
-        <img class="img" alt="" src="https://em-content.zobj.net/source/microsoft/379/wastebasket_1f5d1-fe0f.png">
-        <div class="label">Recycle Bin</div>
-      </div>
+    <div class="icon" onclick="openWin('about',this)">
+      <img src="https://em-content.zobj.net/source/microsoft/379/bust-in-silhouette_1f464.png">
+      <div class="label">About me</div>
     </div>
 
-    <!-- Windows -->
-    <div id="about" class="window">
-      <div class="titlebar" data-drag>
-        <div class="title-left">
-          <img class="mini" alt="" src="https://em-content.zobj.net/source/microsoft/379/bust-in-silhouette_1f464.png">
-          About me <span class="pill">XP x64</span>
-        </div>
-        <div class="win-controls">
-          <div class="btn" title="Minimize"></div>
-          <div class="btn" title="Maximize"></div>
-          <div class="btn" title="Close" onclick="closeWin('about')"></div>
-        </div>
-      </div>
-      <div class="content">
-        <h2>Hi, I’m Ronaldo.</h2>
-        <p>Marketing + Web3. Building things people actually use.</p>
-        <p>Este portfólio roda como um “desktop” estilo Windows XP, com um toque cripto.</p>
-      </div>
+    <div class="icon" onclick="openWin('exp',this)">
+      <img src="https://em-content.zobj.net/source/microsoft/379/briefcase_1f4bc.png">
+      <div class="label">Experiences</div>
     </div>
 
-    <div id="exp" class="window">
-      <div class="titlebar" data-drag>
-        <div class="title-left">
-          <img class="mini" alt="" src="https://em-content.zobj.net/source/microsoft/379/briefcase_1f4bc.png">
-          Experiences
-        </div>
-        <div class="win-controls">
-          <div class="btn"></div><div class="btn"></div>
-          <div class="btn" onclick="closeWin('exp')"></div>
-        </div>
-      </div>
-      <div class="content">
-        <p>Coloque aqui sua timeline (empresa, cargo, highlights).</p>
-      </div>
+    <div class="icon" onclick="openWin('talks',this)">
+      <img src="https://em-content.zobj.net/source/microsoft/379/microphone_1f3a4.png">
+      <div class="label">Talks</div>
     </div>
 
-    <div id="talks" class="window">
-      <div class="titlebar" data-drag>
-        <div class="title-left">
-          <img class="mini" alt="" src="https://em-content.zobj.net/source/microsoft/379/microphone_1f3a4.png">
-          Talks
-        </div>
-        <div class="win-controls">
-          <div class="btn"></div><div class="btn"></div>
-          <div class="btn" onclick="closeWin('talks')"></div>
-        </div>
-      </div>
-      <div class="content">
-        <p>Lista de talks, eventos e links.</p>
-      </div>
+    <div class="icon" onclick="openWin('links',this)">
+      <img src="https://em-content.zobj.net/source/microsoft/379/link_1f517.png">
+      <div class="label">Links</div>
     </div>
 
-    <div id="links" class="window">
-      <div class="titlebar" data-drag>
-        <div class="title-left">
-          <img class="mini" alt="" src="https://em-content.zobj.net/source/microsoft/379/link_1f517.png">
-          Links
-        </div>
-        <div class="win-controls">
-          <div class="btn"></div><div class="btn"></div>
-          <div class="btn" onclick="closeWin('links')"></div>
-        </div>
-      </div>
-      <div class="content">
-        <ul>
-          <li><a href="#" target="_blank" rel="noreferrer">LinkedIn</a></li>
-          <li><a href="#" target="_blank" rel="noreferrer">X (Twitter)</a></li>
-          <li><a href="#" target="_blank" rel="noreferrer">GitHub</a></li>
-          <li><a href="#" target="_blank" rel="noreferrer">Telegram</a></li>
-        </ul>
-      </div>
+    <div class="icon" onclick="openWin('reading',this)">
+      <img src="https://em-content.zobj.net/source/microsoft/379/open-book_1f4d6.png">
+      <div class="label">Reading list</div>
     </div>
 
-    <div id="reading" class="window">
-      <div class="titlebar" data-drag>
-        <div class="title-left">
-          <img class="mini" alt="" src="https://em-content.zobj.net/source/microsoft/379/open-book_1f4d6.png">
-          Reading list
-        </div>
-        <div class="win-controls">
-          <div class="btn"></div><div class="btn"></div>
-          <div class="btn" onclick="closeWin('reading')"></div>
-        </div>
-      </div>
-      <div class="content">
-        <p>Livros/artigos que você recomenda.</p>
-      </div>
+    <div class="icon" onclick="openWin('articles',this)">
+      <img src="https://em-content.zobj.net/source/microsoft/379/memo_1f4dd.png">
+      <div class="label">My articles</div>
     </div>
 
-    <div id="articles" class="window">
-      <div class="titlebar" data-drag>
-        <div class="title-left">
-          <img class="mini" alt="" src="https://em-content.zobj.net/source/microsoft/379/memo_1f4dd.png">
-          My articles
-        </div>
-        <div class="win-controls">
-          <div class="btn"></div><div class="btn"></div>
-          <div class="btn" onclick="closeWin('articles')"></div>
-        </div>
-      </div>
-      <div class="content">
-        <p>Seus posts, threads, newsletters etc.</p>
-      </div>
+    <div class="icon" onclick="openWin('btc',this)">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/46/Bitcoin.svg/64px-Bitcoin.svg.png">
+      <div class="label">Bitcoin</div>
     </div>
 
-    <div id="btc" class="window">
-      <div class="titlebar" data-drag>
-        <div class="title-left">
-          <img class="mini" alt="BTC" src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/46/Bitcoin.svg/16px-Bitcoin.svg.png">
-          Bitcoin
-        </div>
-        <div class="win-controls">
-          <div class="btn"></div><div class="btn"></div>
-          <div class="btn" onclick="closeWin('btc')"></div>
-        </div>
-      </div>
-      <div class="content">
-        <h2>Bitcoin gave me everything.</h2>
-        <p>Esse “app” pode ser sua área Web3: tese, projetos, contribuições, produtos, onchain footprint etc.</p>
-        <ul>
-          <li>What I’m building now</li>
-          <li>What I believe about Bitcoin</li>
-          <li>My favorite tools / wallets / chains</li>
-        </ul>
+  </div>
+
+  <div class="icon recycle" onclick="openWin('bin',this)">
+    <img src="https://em-content.zobj.net/source/microsoft/379/wastebasket_1f5d1-fe0f.png">
+    <div class="label">Recycle Bin</div>
+  </div>
+
+  <!-- LINKS WINDOW -->
+  <div id="links" class="window">
+    <div class="titlebar" data-drag>
+      <div>Links</div>
+      <div class="controls">
+        <div onclick="closeWin('links')"></div>
       </div>
     </div>
-
-    <div id="bin" class="window">
-      <div class="titlebar" data-drag>
-        <div class="title-left">
-          <img class="mini" alt="" src="https://em-content.zobj.net/source/microsoft/379/wastebasket_1f5d1-fe0f.png">
-          Recycle Bin
-        </div>
-        <div class="win-controls">
-          <div class="btn"></div><div class="btn"></div>
-          <div class="btn" onclick="closeWin('bin')"></div>
-        </div>
-      </div>
-      <div class="content">
-        <p>Área divertida: projetos antigos, takes ruins, “deleted tweets” (brincadeira) 😄</p>
-      </div>
+    <div class="content">
+      <ul>
+        <li><a href="https://www.linkedin.com/in/ronaldosouzs/" target="_blank">LinkedIn</a></li>
+        <li><a href="https://x.com/0xronaldosouza" target="_blank">X (Twitter)</a></li>
+        <li><a href="https://github.com/ronaldosouzs" target="_blank">GitHub</a></li>
+        <li><a href="https://t.me/ronaldosouzs" target="_blank">Telegram</a></li>
+      </ul>
     </div>
   </div>
 
-  <div class="taskbar">
-    <div class="start" onclick="toggleStart()">start</div>
-    <div class="tray" id="clock">--:--</div>
-  </div>
+</div>
 
-  <script>
-    // basic window open/close + bring to front
-    let z = 10;
-    function openWin(id){
-      const w = document.getElementById(id);
-      w.style.display = 'block';
-      bringToFront(w);
-    }
-    function closeWin(id){
-      document.getElementById(id).style.display = 'none';
-    }
-    function bringToFront(el){
-      z += 1;
-      document.querySelectorAll('.window').forEach(w=>w.classList.remove('active'));
-      el.style.zIndex = z;
-      el.classList.add('active');
-    }
+<div class="taskbar">
+  <div class="start">start</div>
+  <div class="clock" id="clock"></div>
+</div>
 
-    // drag
-    let dragging = null, ox=0, oy=0;
-    document.addEventListener('mousedown', (e)=>{
-      const bar = e.target.closest('[data-drag]');
-      if(!bar) return;
-      dragging = bar.parentElement;
-      bringToFront(dragging);
-      const r = dragging.getBoundingClientRect();
-      ox = e.clientX - r.left;
-      oy = e.clientY - r.top;
-    });
-    document.addEventListener('mousemove', (e)=>{
-      if(!dragging) return;
-      dragging.style.left = (e.clientX - ox) + 'px';
-      dragging.style.top  = (e.clientY - oy) + 'px';
-    });
-    document.addEventListener('mouseup', ()=> dragging=null);
+<script>
+let z=10;
 
-    // clock
-    function tick(){
-      const d = new Date();
-      const hh = String(d.getHours()).padStart(2,'0');
-      const mm = String(d.getMinutes()).padStart(2,'0');
-      document.getElementById('clock').textContent = `${hh}:${mm}`;
-    }
-    setInterval(tick, 1000);
-    tick();
+function openWin(id,el){
+  const w=document.getElementById(id);
+  w.style.display="block";
 
-    // placeholder start menu
-    let startOpen = false;
-    function toggleStart(){
-      alert("Start menu: a gente implementa já já (lista de atalhos, shutdown, etc).");
-      startOpen = !startOpen;
-    }
-  </script>
+  const r=el.getBoundingClientRect();
+  let left=r.right+15;
+  let top=r.top;
+
+  if(left+520>window.innerWidth){
+    left=r.left-535;
+  }
+
+  w.style.left=left+"px";
+  w.style.top=top+"px";
+  w.style.zIndex=++z;
+}
+
+function closeWin(id){
+  document.getElementById(id).style.display="none";
+}
+
+/* drag */
+let drag=null,ox=0,oy=0;
+document.addEventListener("mousedown",e=>{
+  const bar=e.target.closest("[data-drag]");
+  if(!bar)return;
+  drag=bar.parentElement;
+  const r=drag.getBoundingClientRect();
+  ox=e.clientX-r.left;
+  oy=e.clientY-r.top;
+});
+document.addEventListener("mousemove",e=>{
+  if(!drag)return;
+  drag.style.left=(e.clientX-ox)+"px";
+  drag.style.top=(e.clientY-oy)+"px";
+});
+document.addEventListener("mouseup",()=>drag=null);
+
+/* clock */
+function updateClock(){
+  const d=new Date();
+  document.getElementById("clock").innerText=
+    d.getHours().toString().padStart(2,"0")+":"+
+    d.getMinutes().toString().padStart(2,"0");
+}
+setInterval(updateClock,1000);
+updateClock();
+</script>
+
 </body>
 </html>
